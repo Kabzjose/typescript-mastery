@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TypeScript Mastery — From Zero to Expert</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR NAV -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <span class="logo-ts">TS</span>
+      <span class="logo-text">Mastery</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle">&#9776;</button>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label">Overall Progress <span id="progressPercent">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <nav class="nav-modules">
+    <div class="nav-module" data-module="0">
+      <div class="nav-module-title" onclick="toggleNavModule(0)">
+        <span class="mod-num">01</span> Foundations
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-0">
+        <a class="nav-lesson" onclick="loadLesson(0,0)">Setup &amp; Installation</a>
+        <a class="nav-lesson" onclick="loadLesson(0,1)">Static Typing Mindset</a>
+        <a class="nav-lesson" onclick="loadLesson(0,2)">Type Inference</a>
+        <a class="nav-lesson" onclick="loadLesson(0,3)">Primitives &amp; Literals</a>
+        <a class="nav-lesson" onclick="loadLesson(0,4)">Functions</a>
+        <a class="nav-lesson" onclick="loadLesson(0,5)">Type Narrowing</a>
+        <a class="nav-lesson" onclick="loadLesson(0,6)">any vs unknown vs never</a>
+      </div>
+    </div>
+    <div class="nav-module" data-module="1">
+      <div class="nav-module-title" onclick="toggleNavModule(1)">
+        <span class="mod-num">02</span> Object Modeling
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-1">
+        <a class="nav-lesson" onclick="loadLesson(1,0)">Interface vs Type</a>
+        <a class="nav-lesson" onclick="loadLesson(1,1)">Optional &amp; Readonly</a>
+        <a class="nav-lesson" onclick="loadLesson(1,2)">Index Signatures</a>
+        <a class="nav-lesson" onclick="loadLesson(1,3)">Nested Models</a>
+        <a class="nav-lesson" onclick="loadLesson(1,4)">Utility Types</a>
+      </div>
+    </div>
+    <div class="nav-module" data-module="2">
+      <div class="nav-module-title" onclick="toggleNavModule(2)">
+        <span class="mod-num">03</span> Advanced Types
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-2">
+        <a class="nav-lesson" onclick="loadLesson(2,0)">Unions &amp; Intersections</a>
+        <a class="nav-lesson" onclick="loadLesson(2,1)">Discriminated Unions</a>
+        <a class="nav-lesson" onclick="loadLesson(2,2)">Type Guards</a>
+        <a class="nav-lesson" onclick="loadLesson(2,3)">Custom Type Predicates</a>
+        <a class="nav-lesson" onclick="loadLesson(2,4)">Generics Deep Dive</a>
+        <a class="nav-lesson" onclick="loadLesson(2,5)">Generic Constraints</a>
+        <a class="nav-lesson" onclick="loadLesson(2,6)">Conditional Types</a>
+      </div>
+    </div>
+    <div class="nav-module" data-module="3">
+      <div class="nav-module-title" onclick="toggleNavModule(3)">
+        <span class="mod-num">04</span> Backend Modeling
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-3">
+        <a class="nav-lesson" onclick="loadLesson(3,0)">DTOs</a>
+        <a class="nav-lesson" onclick="loadLesson(3,1)">API Response Typing</a>
+        <a class="nav-lesson" onclick="loadLesson(3,2)">Repository Pattern</a>
+        <a class="nav-lesson" onclick="loadLesson(3,3)">Error Modeling</a>
+        <a class="nav-lesson" onclick="loadLesson(3,4)">Env Variable Typing</a>
+      </div>
+    </div>
+    <div class="nav-module" data-module="4">
+      <div class="nav-module-title" onclick="toggleNavModule(4)">
+        <span class="mod-num">05</span> Frontend Architecture
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-4">
+        <a class="nav-lesson" onclick="loadLesson(4,0)">React Props Typing</a>
+        <a class="nav-lesson" onclick="loadLesson(4,1)">Component Generics</a>
+        <a class="nav-lesson" onclick="loadLesson(4,2)">Form Typing</a>
+        <a class="nav-lesson" onclick="loadLesson(4,3)">State Modeling</a>
+        <a class="nav-lesson" onclick="loadLesson(4,4)">API Hooks Typing</a>
+      </div>
+    </div>
+    <div class="nav-module" data-module="5">
+      <div class="nav-module-title" onclick="toggleNavModule(5)">
+        <span class="mod-num">06</span> Expert Level
+        <span class="mod-arrow">▾</span>
+      </div>
+      <div class="nav-lessons" id="nav-lessons-5">
+        <a class="nav-lesson" onclick="loadLesson(5,0)">Mapped Types</a>
+        <a class="nav-lesson" onclick="loadLesson(5,1)">Template Literal Types</a>
+        <a class="nav-lesson" onclick="loadLesson(5,2)">The infer Keyword</a>
+        <a class="nav-lesson" onclick="loadLesson(5,3)">Type Transformations</a>
+        <a class="nav-lesson" onclick="loadLesson(5,4)">Library-Quality Typing</a>
+      </div>
+    </div>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+
+  <!-- HERO / WELCOME SCREEN -->
+  <section class="hero" id="heroSection">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">Senior Engineer Guided Course</div>
+      <h1 class="hero-title">TypeScript<br><em>Mastery</em></h1>
+      <p class="hero-sub">A structured, engineer-grade curriculum taking you from zero to building production-quality TypeScript systems. No fluff. No hand-waving. Real patterns, real code.</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">6</span><span class="stat-label">Modules</span></div>
+        <div class="stat"><span class="stat-num">31</span><span class="stat-label">Lessons</span></div>
+        <div class="stat"><span class="stat-num">40+</span><span class="stat-label">Code Examples</span></div>
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Challenges</span></div>
+      </div>
+      <button class="btn-start" onclick="loadLesson(0,0)">Start Learning →</button>
+    </div>
+    <div class="hero-modules-preview">
+      <div class="preview-card" onclick="loadLesson(0,0)">
+        <span class="pc-num">01</span>
+        <span class="pc-title">Foundations</span>
+        <span class="pc-desc">Types, inference, functions, narrowing</span>
+      </div>
+      <div class="preview-card" onclick="loadLesson(1,0)">
+        <span class="pc-num">02</span>
+        <span class="pc-title">Object Modeling</span>
+        <span class="pc-desc">Interfaces, utility types, nested models</span>
+      </div>
+      <div class="preview-card" onclick="loadLesson(2,0)">
+        <span class="pc-num">03</span>
+        <span class="pc-title">Advanced Types</span>
+        <span class="pc-desc">Generics, conditionals, discriminated unions</span>
+      </div>
+      <div class="preview-card" onclick="loadLesson(3,0)">
+        <span class="pc-num">04</span>
+        <span class="pc-title">Backend Modeling</span>
+        <span class="pc-desc">DTOs, API types, repositories</span>
+      </div>
+      <div class="preview-card" onclick="loadLesson(4,0)">
+        <span class="pc-num">05</span>
+        <span class="pc-title">Frontend Arch</span>
+        <span class="pc-desc">React, forms, hooks, state</span>
+      </div>
+      <div class="preview-card" onclick="loadLesson(5,0)">
+        <span class="pc-num">06</span>
+        <span class="pc-title">Expert Level</span>
+        <span class="pc-desc">Mapped, template literal, infer</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSON VIEW -->
+  <section class="lesson-view" id="lessonView" style="display:none;">
+    <div class="lesson-topbar">
+      <button class="btn-home" onclick="showHero()">← Home</button>
+      <div class="lesson-breadcrumb" id="lessonBreadcrumb"></div>
+      <div class="lesson-nav-btns">
+        <button class="btn-prev" id="btnPrev" onclick="navigateLesson(-1)">← Prev</button>
+        <button class="btn-next" id="btnNext" onclick="navigateLesson(1)">Next →</button>
+      </div>
+    </div>
+    <div class="lesson-body" id="lessonBody"></div>
+    <div class="lesson-footer">
+      <button class="btn-complete" id="btnComplete" onclick="markComplete()">✓ Mark as Complete</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- QUIZ MODAL -->
+<div class="modal-overlay" id="quizModal" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="quizTitle">Knowledge Check</h3>
+      <button onclick="closeQuiz()">✕</button>
+    </div>
+    <div class="modal-body" id="quizBody"></div>
+    <div class="modal-footer">
+      <button class="btn-submit" id="btnSubmitQuiz" onclick="submitQuiz()">Submit Answer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
